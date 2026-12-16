@@ -1,0 +1,30 @@
+name: "seo-guard"
+description: "Fail the build on catastrophic SEO regressions: noindex leaks, canonical breakage, structured-data loss."
+branding:
+  icon: "shield"
+  color: "red"
+inputs:
+  base-url:
+    description: "URL to check (e.g. the preview deploy). Defaults to the prod URL in seo-guard.config.json."
+    required: false
+  against-url:
+    description: "If set, live-diff base-url against this URL instead of the committed baseline."
+    required: false
+  working-directory:
+    description: "Directory containing seo-guard.config.json."
+    required: false
+    default: "."
+runs:
+  using: "composite"
+  steps:
+    - name: Run seo-guard
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        if [ -n "${{ inputs.against-url }}" ]; then
+          npx --yes seo-guard diff --base "${{ inputs.base-url }}" --against "${{ inputs.against-url }}"
+        elif [ -n "${{ inputs.base-url }}" ]; then
+          npx --yes seo-guard check --base "${{ inputs.base-url }}"
+        else
+          npx --yes seo-guard check
+        fi

@@ -1,0 +1,49 @@
+{
+  "name": "seo-guard",
+  "version": "0.2.0",
+  "description": "CI guard against catastrophic SEO regressions: noindex leaks, canonical breakage, structured-data loss.",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "seo-guard": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "dev": "tsc --watch"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "seo",
+    "ci",
+    "noindex",
+    "canonical",
+    "structured-data",
+    "regression",
+    "deploy"
+  ],
+  "dependencies": {
+    "node-html-parser": "^6.1.13"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.40.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}
