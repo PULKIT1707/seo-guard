@@ -1,0 +1,16 @@
+{
+  "name": "seo-guard",
+  "owner": {
+    "name": "Pulkit Srivastava"
+  },
+  "plugins": [
+    {
+      "name": "seo-guard",
+      "source": "./",
+      "description": "Guard against catastrophic SEO regressions before they ship."
+    }
+  ],
+  "metadata": {
+    "description": "seo-guard: Claude Code skill + CLI that fails the build on catastrophic SEO regressions."
+  }
+}

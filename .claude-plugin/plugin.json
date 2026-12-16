@@ -1,0 +1,10 @@
+{
+  "name": "seo-guard",
+  "version": "0.2.0",
+  "description": "Guard against catastrophic SEO regressions (noindex leaks, robots.txt lockouts, canonical/hreflang breakage, structured-data loss) before they ship.",
+  "author": { "name": "Pulkit Srivastava" },
+  "homepage": "https://github.com/PULKIT1707/seo-guard",
+  "repository": "https://github.com/PULKIT1707/seo-guard",
+  "license": "MIT",
+  "keywords": ["seo", "ci", "noindex", "canonical", "structured-data"]
+}
